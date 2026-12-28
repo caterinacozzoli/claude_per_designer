@@ -1,0 +1,1313 @@
+{
+  "luoghi": {
+    "titolo": "Chat, Design, Cowork, Code: le differenze",
+    "contenuto": [
+      "Sotto c'è sempre lo stesso Claude. Cambia dove lavora e cosa può toccare.",
+      {
+        "sottotitolo": "In pratica"
+      },
+      {
+        "passi": [
+          "Chat: ragioni insieme. Gli dai testo, immagini e file, ti risponde. Va bene anche dal telefono.",
+          "Claude Design: chiedi una schermata o un prototipo e lo ritocchi su una tela, accanto alla chat. Si apre da Output > Design, o dalla scheda Artifacts.",
+          "Cowork: gli affidi un lavoro intero su file e app, e torni a vedere il risultato.",
+          "Claude Code: lavora dentro una cartella del tuo computer. Crea siti, prototipi e strumenti veri. Si usa dalla scheda Code dell'app desktop o dal Terminale."
+        ]
+      },
+      {
+        "sottotitolo": "Cosa serve"
+      },
+      "Chat e Claude Design ci sono anche nel piano gratuito. Per Cowork e Claude Code serve un piano a pagamento, da Pro in su.",
+      "Se trovi guide che parlano di claude.ai/design: quella versione separata ha chiuso il 14 dicembre 2026. Ora Claude Design sta dentro Claude.",
+      "Verificato il 28 dicembre 2026."
+    ],
+    "link": [
+      {
+        "testo": "Piani e prezzi",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "testo": "Iniziare con Claude Design",
+        "url": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
+      },
+      {
+        "testo": "Corso: Claude 101",
+        "url": "https://academy.claude.com/courses/claude-101"
+      },
+      {
+        "testo": "Corso: Introduction to Claude Cowork",
+        "url": "https://academy.claude.com/courses/introduction-to-claude-cowork"
+      }
+    ]
+  },
+  "terminale": {
+    "titolo": "Claude Code senza Terminale",
+    "contenuto": [
+      "Il Terminale è facoltativo. L'app desktop di Claude ha una scheda Code: stesso motore, con pulsanti e anteprima.",
+      {
+        "sottotitolo": "Per iniziare"
+      },
+      {
+        "passi": [
+          "scarica l'app desktop di Claude e accedi;",
+          "apri la scheda Code;",
+          "scegli una cartella di prova;",
+          "scrivi cosa vuoi, come a un collega."
+        ]
+      },
+      {
+        "sottotitolo": "Il primo messaggio"
+      },
+      {
+        "codice": "Voglio una pagina che presenti un mio progetto.\nLe immagini sono in immagini/, il testo in testo.md.\nPrima fammi le domande che ti servono, poi proponi un piano.\nNon scrivere niente finché non ti dico ok."
+      }
+    ],
+    "link": [
+      {
+        "testo": "Claude Code nell'app desktop",
+        "url": "https://code.claude.com/docs/en/desktop-quickstart"
+      },
+      {
+        "testo": "Dove usare Claude Code",
+        "url": "https://code.claude.com/docs/en/platforms"
+      },
+      {
+        "testo": "Corso: Claude Code 101",
+        "url": "https://academy.claude.com/courses/claude-code-101"
+      }
+    ]
+  },
+  "mattoni": {
+    "titolo": "Quale mattone per quale bisogno",
+    "contenuto": [
+      {
+        "sottotitolo": "Scegli così"
+      },
+      {
+        "passi": [
+          "Una regola che vale sempre: CLAUDE.md.",
+          "Un procedimento che ripeti: skill.",
+          "Un lavoro a parte, di cui ti serve solo il risultato: subagent.",
+          "Entrare in un altro programma, come Figma o Notion: connettore (il nome tecnico è MCP).",
+          "Installare più cose insieme: plugin."
+        ]
+      },
+      "C'è anche l'hook: un controllo che scatta da solo, ogni volta. Serve per le regole che non si possono saltare. All'inizio puoi ignorarlo.",
+      "Per ricordarlo: i connettori sono cosa Claude può fare, le skill sono come lo vuoi fatto."
+    ],
+    "link": [
+      {
+        "testo": "Quando usare cosa",
+        "url": "https://code.claude.com/docs/en/features-overview"
+      },
+      {
+        "testo": "Lezione: skill e altre funzioni a confronto",
+        "url": "https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features"
+      }
+    ]
+  },
+  "subagent": {
+    "titolo": "Un subagent da copiare",
+    "contenuto": [
+      "Il modo facile: chiedilo a Claude. «Crea un subagent che rilegge i testi dell'interfaccia e mi dà solo la lista dei problemi.»",
+      {
+        "sottotitolo": "Il file che crea"
+      },
+      "Sta in `.claude/agents/revisore-testi.md`. Se lo metti in `~/.claude/agents/` vale in tutti i progetti.",
+      {
+        "codice": "---\nname: revisore-testi\ndescription: Rilegge i testi dell'interfaccia. Usalo dopo ogni\n  modifica ai testi. Chi lo chiama deve elencare i file.\ntools: Read, Grep, Glob\nmodel: sonnet\n---\nControlla nei file indicati: etichette poco chiare, errori vaghi,\ntermini usati in modo diverso.\n\nRispondi con:\n1. Riassunto\n2. Da correggere (file, riga, testo proposto)\n3. Facoltativo\n4. Ostacoli incontrati"
+      },
+      {
+        "sottotitolo": "Per chiamarlo"
+      },
+      {
+        "codice": "Usa il subagent revisore-testi su pagina-contatti.html"
+      },
+      {
+        "sottotitolo": "Due consigli dai corsi"
+      },
+      {
+        "passi": [
+          "Scrivi sempre che forma deve avere la risposta: così sa quando fermarsi.",
+          "Non creare «sei un esperto di design»: non aggiunge niente. Dagli un compito preciso."
+        ]
+      }
+    ],
+    "link": [
+      {
+        "testo": "Subagent, la guida",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      },
+      {
+        "testo": "Corso: Introduction to subagents",
+        "url": "https://academy.claude.com/courses/introduction-to-subagents"
+      }
+    ]
+  },
+  "readme": {
+    "titolo": "README.md",
+    "contenuto": [
+      "È la porta d'ingresso di un progetto, scritta per le persone. Chi apre la cartella lo legge per primo.",
+      {
+        "sottotitolo": "Un modello"
+      },
+      {
+        "codice": "# Portfolio di Anna\n\nSito personale con quattro progetti.\n\n- Apri: index.html\n- Testi: testi/\n- Immagini: immagini/ (esportate da Figma)\n- Stato: manca la pagina contatti"
+      },
+      "Claude non lo carica da solo a ogni sessione. Se vuoi che lo legga sempre, scrivi `@README.md` dentro CLAUDE.md.",
+      "Il .md vuol dire Markdown: testo semplice, con # per i titoli e - per gli elenchi. Si apre con qualsiasi editor."
+    ],
+    "link": [
+      {
+        "testo": "Richiamare altri file da CLAUDE.md",
+        "url": "https://code.claude.com/docs/en/memory"
+      }
+    ]
+  },
+  "claude-md": {
+    "titolo": "CLAUDE.md",
+    "contenuto": [
+      "È il brief fisso. Claude Code lo legge all'inizio di ogni sessione, quindi scrivi solo quello che vale sempre.",
+      {
+        "sottotitolo": "Un modello per designer"
+      },
+      {
+        "codice": "# Progetto\nPortfolio di Anna, product designer. Pubblico: recruiter.\n\n# Stile\n- Colori e font: solo quelli in DESIGN.md.\n- Spazi a multipli di 8.\n- Testi in italiano, frasi brevi, si dà del tu.\n\n# Come lavoriamo\n- Prima proponi un piano, poi modifica.\n- Contrasto del testo almeno 4,5:1.\n- Non toccare la cartella originali/."
+      },
+      {
+        "sottotitolo": "Regole pratiche"
+      },
+      {
+        "passi": [
+          "Tienilo sotto le 200 righe: più è lungo, meno viene seguito.",
+          "Scrivi cose controllabili: «spazi a multipli di 8», non «cura gli spazi».",
+          "Se correggi Claude due volte sulla stessa cosa, aggiungi una riga.",
+          "`/init` ne scrive una prima versione, `/memory` lo apre."
+        ]
+      },
+      "In alcuni progetti trovi AGENTS.md: ha lo stesso scopo, ma vale anche per altri strumenti AI. Claude Code lo legge se non c'è un CLAUDE.md."
+    ],
+    "link": [
+      {
+        "testo": "CLAUDE.md e memoria",
+        "url": "https://code.claude.com/docs/en/memory"
+      },
+      {
+        "testo": "Lezione: un CLAUDE.md che Claude segue davvero",
+        "url": "https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows"
+      }
+    ]
+  },
+  "skill-md": {
+    "titolo": "SKILL.md",
+    "contenuto": [
+      "È la ricetta di una skill. All'inizio Claude vede solo nome e descrizione. Il resto lo legge quando serve.",
+      {
+        "sottotitolo": "Com'è fatto"
+      },
+      {
+        "codice": "---\nname: revisione-ui\ndescription: Controlla una schermata prima della consegna.\n  Usala quando chiedo di rivedere una UI o dico «è pronta?».\n---\n\n1. Guarda gerarchia, spazi, contrasto e stati mancanti.\n2. Confronta con DESIGN.md.\n3. Rispondi con una tabella: problema, gravità, correzione."
+      },
+      {
+        "sottotitolo": "Dove sta"
+      },
+      {
+        "passi": [
+          "`~/.claude/skills/revisione-ui/SKILL.md`: vale in tutti i tuoi progetti.",
+          "`.claude/skills/revisione-ui/SKILL.md`: vale solo in quel progetto."
+        ]
+      },
+      "La descrizione decide se la skill parte da sola. Scrivi cosa fa e quando usarla, con le parole che usi davvero."
+    ],
+    "link": [
+      {
+        "testo": "Creare una skill",
+        "url": "https://code.claude.com/docs/en/skills"
+      },
+      {
+        "testo": "Corso: Introduction to agent skills",
+        "url": "https://academy.claude.com/courses/introduction-to-agent-skills"
+      }
+    ]
+  },
+  "design-md": {
+    "titolo": "DESIGN.md",
+    "contenuto": [
+      "È il design system scritto a parole: colori, font, spazi, componenti, tono. Non è un file speciale: Claude lo usa se lo citi in CLAUDE.md o nella richiesta. Alcune skill di design lo cercano da sole.",
+      {
+        "sottotitolo": "Un modello"
+      },
+      {
+        "codice": "# Colori\n- Testo #171717, sfondo #FFFFFF\n- Accento #0F7E39, solo per le azioni\n\n# Tipografia\n- Titoli: Orbit 400. Testo: Inter 400, minimo 16 px\n\n# Componenti\n- Bottone: alto 44 px, raggio 8, un solo primario per pagina\n\n# Da evitare\n- Sfumature, ombre forti, emoji come icone"
+      },
+      {
+        "sottotitolo": "Per averlo senza scriverlo"
+      },
+      {
+        "codice": "Guarda gli screenshot in riferimenti/ e scrivi un DESIGN.md:\ncolori, font, spazi, componenti e cosa evitare.\nSegna con «da confermare» quello che stai deducendo."
+      }
+    ],
+    "link": [
+      {
+        "testo": "Impeccable, la skill che lo crea con te",
+        "url": "https://impeccable.style"
+      }
+    ]
+  },
+  "cartella": {
+    "titolo": "Una cartella tipo",
+    "contenuto": [
+      {
+        "codice": "portfolio-anna/\n├── README.md        per le persone\n├── CLAUDE.md        per Claude: regole fisse\n├── DESIGN.md        colori, font, componenti\n├── originali/       non si toccano\n├── riferimenti/     screenshot che ti piacciono\n└── .claude/\n    ├── skills/      le tue ricette\n    └── agents/      i tuoi subagent"
+      },
+      "In breve: tre file (README.md, CLAUDE.md, DESIGN.md) e tre cartelle (originali, riferimenti, .claude). Dentro .claude ci sono skills e agents.",
+      "Le cartelle che iniziano con un punto sono nascoste. Sul Mac, nel Finder: ⌘ + Shift + punto.",
+      "Non serve preparare tutto subito. Parti da CLAUDE.md, il resto arriva quando ti accorgi che ti serve."
+    ],
+    "link": [
+      {
+        "testo": "Cosa contiene la cartella .claude",
+        "url": "https://code.claude.com/docs/en/claude-directory"
+      }
+    ]
+  },
+  "modelli": {
+    "titolo": "I quattro modelli, in breve",
+    "contenuto": [
+      {
+        "passi": [
+          "Haiku 5.5: il più veloce. Compiti piccoli e ripetitivi.",
+          "Sonnet 5.6: veloce e capace. Lavori chiari e delimitati.",
+          "Opus 5.6: il punto di partenza consigliato per il lavoro complesso.",
+          "Fable 5.2: per ragionamenti difficili e lavori di ore."
+        ]
+      },
+      {
+        "sottotitolo": "Per cambiarlo"
+      },
+      "In chat c'è il menu vicino al campo di testo. In Claude Code scrivi `/model`, oppure:",
+      {
+        "codice": "/model sonnet"
+      },
+      {
+        "sottotitolo": "Quanto pesano"
+      },
+      "Più il modello è grande, più consuma il limite del piano. Con Pro, Fable si paga a parte con i crediti. Con Max è incluso, fino a metà del limite settimanale.",
+      "Un modello piccolo che sbaglia un lavoro difficile costa più di uno grande che lo fa giusto. Guarda prima quanto è difficile, poi quanto è lungo.",
+      "Verificato il 28 dicembre 2026. I modelli cambiano spesso: controlla i link."
+    ],
+    "link": [
+      {
+        "testo": "I modelli attuali",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      },
+      {
+        "testo": "Piani e prezzi",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "testo": "Lezione: scegliere il modello",
+        "url": "https://academy.claude.com/courses/claude-platform-101/choosing-the-right-model"
+      }
+    ]
+  },
+  "prompt": {
+    "titolo": "Prima il prompt, poi lo sforzo, poi il modello",
+    "contenuto": [
+      "Se il risultato non va, cambia una cosa alla volta, in quest'ordine.",
+      {
+        "sottotitolo": "1. Il prompt"
+      },
+      {
+        "codice": "Obiettivo: cosa voglio ottenere, e perché\nRisultato: formato, lunghezza, per chi\nMateriali: file, link, screenshot\nLimiti: cosa non toccare\nControllo: come capiamo che va bene"
+      },
+      {
+        "sottotitolo": "2. Lo sforzo"
+      },
+      "È quanto lavoro fa Claude prima di risponderti: quanti file legge, quanto controlla. In Claude Code si cambia con `/effort`. Alzalo se ha saltato un pezzo.",
+      {
+        "sottotitolo": "3. Il modello"
+      },
+      "Cambialo se aveva tutto, ci ha provato davvero e ha sbagliato lo stesso."
+    ],
+    "link": [
+      {
+        "testo": "Scegliere modello e sforzo",
+        "url": "https://claude.com/blog/claude-model-and-effort-level-in-claude-code"
+      },
+      {
+        "testo": "Lezione: prima il prompt, poi il modello",
+        "url": "https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model"
+      },
+      {
+        "testo": "Corso: AI Fluency",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
+  },
+  "installare": {
+    "titolo": "Installare una skill, passo per passo",
+    "contenuto": [
+      "Quasi tutte arrivano dentro un plugin. In Claude Code scrivi due righe: la prima aggiunge il catalogo, la seconda installa.",
+      {
+        "codice": "/plugin marketplace add pbakaus/impeccable"
+      },
+      {
+        "codice": "/plugin install impeccable@impeccable"
+      },
+      "Copiane una alla volta. Per quelle del catalogo ufficiale di Anthropic, che finiscono con @claude-plugins-official, basta la seconda.",
+      {
+        "sottotitolo": "Se due skill hanno lo stesso nome"
+      },
+      "Usa il nome completo, con il plugin davanti: `/design:ux-copy`.",
+      {
+        "sottotitolo": "Prima di installare"
+      },
+      {
+        "passi": [
+          "Un plugin può eseguire comandi sul tuo computer: scegli autori che riconosci.",
+          "Leggi il pannello di dettaglio in `/plugin`: dice cosa aggiunge.",
+          "Installane una alla volta e provala su una copia.",
+          "Spegni quelle che non usi: anche solo i nomi occupano spazio."
+        ]
+      },
+      {
+        "sottotitolo": "Nella chat"
+      },
+      "Le skill esistono anche su claude.ai, nelle impostazioni. I comandi di queste slide sono per Claude Code."
+    ],
+    "link": [
+      {
+        "testo": "Trovare e installare plugin",
+        "url": "https://code.claude.com/docs/en/discover-plugins"
+      },
+      {
+        "testo": "Sicurezza dei plugin",
+        "url": "https://code.claude.com/docs/en/plugins/security"
+      },
+      {
+        "testo": "Skill ufficiali di Anthropic",
+        "url": "https://github.com/anthropics/skills"
+      }
+    ]
+  },
+  "inclusi": {
+    "titolo": "I comandi già pronti per consumare meno",
+    "contenuto": [
+      "A ogni messaggio Claude rilegge la conversazione. Più è lunga, più consuma.",
+      {
+        "passi": [
+          "`/clear`: ricomincia da zero. Usalo quando cambi lavoro.",
+          "`/compact`: riassume e continua. Usalo quando la conversazione è lunga ma non hai finito.",
+          "`/context`: mostra cosa occupa spazio.",
+          "`/usage`: mostra quanto hai usato del tuo piano.",
+          "`/btw`: una domanda al volo, che non resta nella conversazione."
+        ]
+      },
+      "Queste abitudini contano più di qualsiasi skill."
+    ],
+    "link": [
+      {
+        "testo": "Tutti i comandi",
+        "url": "https://code.claude.com/docs/en/commands"
+      },
+      {
+        "testo": "Ridurre i consumi",
+        "url": "https://code.claude.com/docs/en/costs"
+      },
+      {
+        "testo": "Lezione: gestire il contesto",
+        "url": "https://academy.claude.com/courses/claude-code-101/context-management"
+      }
+    ]
+  },
+  "caveman": {
+    "titolo": "caveman",
+    "contenuto": [
+      "Claude risponde in stile telegrafico: stesse informazioni, meno parole. L'autore dichiara in media il 65% di testo in meno nelle risposte, misurato su 10 prove. Riduce solo quello che Claude scrive, non quello che legge.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/caveman lite"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add JuliusBrussee/caveman"
+      },
+      {
+        "codice": "/plugin install caveman@caveman"
+      },
+      "Livelli: lite, full, ultra. Per tornare normale scrivi «stop caveman». Per i testi da consegnare, spegnila."
+    ],
+    "link": [
+      {
+        "testo": "Caveman su GitHub",
+        "url": "https://github.com/JuliusBrussee/caveman"
+      }
+    ]
+  },
+  "ponytail": {
+    "titolo": "ponytail",
+    "contenuto": [
+      "Spinge Claude verso la soluzione più semplice che funziona: meno codice, meno file, meno da mantenere. Utile quando chiedi una paginetta e ti costruisce un'astronave.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/ponytail\nFammi una pagina con la griglia dei miei progetti."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add DietrichGebert/ponytail"
+      },
+      {
+        "codice": "/plugin install ponytail@ponytail"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Ponytail su GitHub",
+        "url": "https://github.com/DietrichGebert/ponytail"
+      }
+    ]
+  },
+  "mem-search": {
+    "titolo": "mem-search",
+    "contenuto": [
+      "Fa parte di claude-mem, che prende appunti mentre lavori e li ritrova nelle sessioni dopo. Così non rispieghi tutto ogni volta.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/mem-search\nCome avevamo risolto il menu del portfolio?"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add thedotmack/claude-mem"
+      },
+      {
+        "codice": "/plugin install claude-mem@thedotmack"
+      },
+      "Registra quello che fai nelle sessioni: evitala sui lavori riservati. Prima di aggiungerla, prova la memoria già inclusa, con `/memory`."
+    ],
+    "link": [
+      {
+        "testo": "claude-mem su GitHub",
+        "url": "https://github.com/thedotmack/claude-mem"
+      }
+    ]
+  },
+  "claude-md-improver": {
+    "titolo": "claude-md-improver",
+    "contenuto": [
+      "Rilegge i tuoi CLAUDE.md, dà un giudizio e propone correzioni. Un file corto e preciso pesa meno e viene seguito meglio.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/claude-md-improver\nControlla il CLAUDE.md di questo progetto e accorcialo."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install claude-md-management@claude-plugins-official"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Il plugin, di Anthropic",
+        "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management"
+      }
+    ]
+  },
+  "doctor": {
+    "titolo": "doctor",
+    "contenuto": [
+      "Controlla la tua installazione: impostazioni, skill, CLAUDE.md. Propone le correzioni e le applica solo se confermi.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/doctor"
+      },
+      "È già inclusa in Claude Code: non devi installare niente.",
+      "Buona abitudine: una volta al mese, o quando hai installato troppe cose."
+    ],
+    "link": [
+      {
+        "testo": "Controllare il setup con /doctor",
+        "url": "https://code.claude.com/docs/en/skills"
+      }
+    ]
+  },
+  "design": {
+    "titolo": "design",
+    "contenuto": [
+      "Disegna schermate, flussi, landing o poster su una tela sola, che poi ritocchi nel browser. È Claude Design, chiamato da Claude Code.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/design tre schermate di onboarding per un'app di ricette,\nstile editoriale, senza illustrazioni"
+      },
+      "È già inclusa in Claude Code: non devi installare niente.",
+      "Per usare i tuoi componenti c'è `/design-sync`, che porta dentro il tuo design system."
+    ],
+    "link": [
+      {
+        "testo": "Iniziare con Claude Design",
+        "url": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
+      },
+      {
+        "testo": "Il comando /design",
+        "url": "https://code.claude.com/docs/en/commands"
+      }
+    ]
+  },
+  "frontend-design": {
+    "titolo": "frontend-design",
+    "contenuto": [
+      "Di Anthropic. Fa scegliere a Claude una direzione visiva precisa prima di costruire, così il risultato non sembra un modello già visto.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/frontend-design\nLanding per uno studio di ceramica. Pubblico: architetti.\nProponi due direzioni prima di costruire."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install frontend-design@claude-plugins-official"
+      }
+    ],
+    "link": [
+      {
+        "testo": "frontend-design, di Anthropic",
+        "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design"
+      }
+    ]
+  },
+  "impeccable": {
+    "titolo": "impeccable",
+    "contenuto": [
+      "Una skill con 23 comandi per rifinire interfacce. Si parte da `/impeccable init`, che ti fa qualche domanda sul progetto e scrive i file di contesto.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/impeccable critique landing"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add pbakaus/impeccable"
+      },
+      {
+        "codice": "/plugin install impeccable@impeccable"
+      },
+      {
+        "sottotitolo": "Quelli da provare per primi"
+      },
+      {
+        "passi": [
+          "critique: gerarchia e chiarezza",
+          "typeset: font e dimensioni",
+          "layout: spazi e ritmo",
+          "quieter e bolder: abbassa o alza il volume",
+          "polish: l'ultima passata"
+        ]
+      }
+    ],
+    "link": [
+      {
+        "testo": "Impeccable, il sito",
+        "url": "https://impeccable.style"
+      },
+      {
+        "testo": "Impeccable su GitHub",
+        "url": "https://github.com/pbakaus/impeccable"
+      }
+    ]
+  },
+  "ui-ux-pro-max": {
+    "titolo": "ui-ux-pro-max",
+    "contenuto": [
+      "Un archivio da consultare: stili, palette, coppie di font, regole UX. Buona per esplorare quando non hai ancora una direzione.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/ui-ux-pro-max\nTre palette e tre coppie di font per un'app di meditazione.\nSpiega quando sceglieresti ognuna."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill"
+      },
+      {
+        "codice": "/plugin install ui-ux-pro-max@ui-ux-pro-max-skill"
+      },
+      "È un punto di partenza, non un verdetto: le scelte restano tue."
+    ],
+    "link": [
+      {
+        "testo": "UI UX Pro Max su GitHub",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    ]
+  },
+  "playground": {
+    "titolo": "playground",
+    "contenuto": [
+      "Crea una paginetta con cursori e anteprima dal vivo. Muovi i controlli, trovi il valore giusto, copi il testo da ridare a Claude.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/playground\nUn pannello per provare raggio, ombra e spazi di una card."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install playground@claude-plugins-official"
+      }
+    ],
+    "link": [
+      {
+        "testo": "playground, di Anthropic",
+        "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground"
+      }
+    ]
+  },
+  "design-critique": {
+    "titolo": "design-critique",
+    "contenuto": [
+      "Un parere ordinato su usabilità, gerarchia e coerenza. Accetta un link Figma, uno screenshot o una descrizione.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/design-critique\nEcco lo screenshot della home. È un wireframe:\nguarda la struttura, non i colori."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/knowledge-work-plugins"
+      },
+      {
+        "codice": "/plugin install design@knowledge-work-plugins"
+      },
+      "Con una sola installazione hai anche accessibility-review, ux-copy e design-handoff."
+    ],
+    "link": [
+      {
+        "testo": "Plugin design, di Anthropic",
+        "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design"
+      }
+    ]
+  },
+  "accessibility-review": {
+    "titolo": "accessibility-review",
+    "contenuto": [
+      "Controlla contrasto, tastiera, aree di tocco e lettura con screen reader, secondo le WCAG 2.1 AA.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/accessibility-review\nControlla questa pagina: index.html"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/knowledge-work-plugins"
+      },
+      {
+        "codice": "/plugin install design@knowledge-work-plugins"
+      },
+      "Trova molti problemi, non tutti. La prova con persone e strumenti veri resta necessaria."
+    ],
+    "link": [
+      {
+        "testo": "Plugin design, di Anthropic",
+        "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design"
+      }
+    ]
+  },
+  "ux-copy": {
+    "titolo": "ux-copy",
+    "contenuto": [
+      "Scrive o rivede i testi dell'interfaccia: bottoni, errori, stati vuoti, conferme.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/ux-copy\nErrore: carta rifiutata al pagamento.\nTono calmo, massimo due frasi, dì cosa fare adesso."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/knowledge-work-plugins"
+      },
+      {
+        "codice": "/plugin install design@knowledge-work-plugins"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Plugin design, di Anthropic",
+        "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design"
+      }
+    ]
+  },
+  "design-handoff": {
+    "titolo": "design-handoff",
+    "contenuto": [
+      "Prepara la scheda per chi sviluppa: misure, token, stati, breakpoint, casi limite.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/design-handoff\nScheda per la card progetto. Includi hover, focus,\ntitolo lunghissimo e immagine mancante."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/knowledge-work-plugins"
+      },
+      {
+        "codice": "/plugin install design@knowledge-work-plugins"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Plugin design, di Anthropic",
+        "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design"
+      }
+    ]
+  },
+  "figma-design-to-code": {
+    "titolo": "figma-design-to-code",
+    "contenuto": [
+      "Legge un frame di Figma e lo trasforma in codice. Parte da sola quando incolli il link di un frame.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "Trasforma questo frame in una pagina HTML: [link al frame]\nUsa i componenti che ci sono già."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install figma@claude-plugins-official"
+      },
+      "La prima volta ti chiede di collegare il tuo account Figma. Frame con auto layout e nomi chiari danno risultati molto migliori."
+    ],
+    "link": [
+      {
+        "testo": "Figma per Claude Code",
+        "url": "https://github.com/figma/mcp-server-guide"
+      }
+    ]
+  },
+  "figma-generate-design": {
+    "titolo": "figma-generate-design",
+    "contenuto": [
+      "Il percorso inverso: porta una pagina dal codice a Figma, usando i componenti della tua libreria.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "Porta la pagina index.html in Figma, in questo file: [link]\nUsa i componenti della libreria, non disegnarli da capo."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install figma@claude-plugins-official"
+      },
+      "Provala su un file di prova: scrive davvero nel tuo Figma."
+    ],
+    "link": [
+      {
+        "testo": "Figma per Claude Code",
+        "url": "https://github.com/figma/mcp-server-guide"
+      }
+    ]
+  },
+  "campaign-plan": {
+    "titolo": "campaign-plan",
+    "contenuto": [
+      "Un piano di campagna completo: obiettivo, pubblico, messaggi, canali, calendario, misure.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/campaign-plan\nLancio del mio nuovo portfolio, tre settimane, solo organico."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/knowledge-work-plugins"
+      },
+      {
+        "codice": "/plugin install marketing@knowledge-work-plugins"
+      },
+      "Con la stessa installazione hai anche brand-review."
+    ],
+    "link": [
+      {
+        "testo": "Plugin marketing, di Anthropic",
+        "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing"
+      }
+    ]
+  },
+  "brand-review": {
+    "titolo": "brand-review",
+    "contenuto": [
+      "Confronta un testo con il tuo tono di voce e segnala cosa stona, con la correzione accanto.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/brand-review\nTono di voce in tono.md. Controlla testi/home.md."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/knowledge-work-plugins"
+      },
+      {
+        "codice": "/plugin install marketing@knowledge-work-plugins"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Plugin marketing, di Anthropic",
+        "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing"
+      }
+    ]
+  },
+  "copywriting": {
+    "titolo": "copywriting",
+    "contenuto": [
+      "Scrive o riscrive i testi di una pagina: titolo, promessa, sezioni.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/copywriting\nRiscrivi la home dello studio. Pubblico: piccoli ristoranti.\nUsa solo fatti che trovi in studio.md."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add coreyhaines31/marketingskills"
+      },
+      {
+        "codice": "/plugin install marketing-skills@marketingskills"
+      },
+      "Una sola installazione porta oltre 50 skill di marketing. Spegni quelle che non usi."
+    ],
+    "link": [
+      {
+        "testo": "Marketing Skills su GitHub",
+        "url": "https://github.com/coreyhaines31/marketingskills"
+      }
+    ]
+  },
+  "social": {
+    "titolo": "social",
+    "contenuto": [
+      "Post, caroselli, script di video brevi e calendari per LinkedIn, Instagram e altri canali.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/social\nUn carosello LinkedIn di 6 slide dal caso studio in caso.md.\nPrima persona, niente frasi da guru."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add coreyhaines31/marketingskills"
+      },
+      {
+        "codice": "/plugin install marketing-skills@marketingskills"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Marketing Skills su GitHub",
+        "url": "https://github.com/coreyhaines31/marketingskills"
+      }
+    ]
+  },
+  "marketing-psychology": {
+    "titolo": "marketing-psychology",
+    "contenuto": [
+      "Spiega perché le persone scelgono e come usarlo con onestà: riprova sociale, ancore, cornici.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/marketing-psychology\nPerché in questa pagina prezzi nessuno sceglie il piano medio?"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add coreyhaines31/marketingskills"
+      },
+      {
+        "codice": "/plugin install marketing-skills@marketingskills"
+      },
+      "Chiedile anche se una leva è onesta. Finte scadenze e finta scarsità sono dark pattern."
+    ],
+    "link": [
+      {
+        "testo": "Marketing Skills su GitHub",
+        "url": "https://github.com/coreyhaines31/marketingskills"
+      }
+    ]
+  },
+  "last30days": {
+    "titolo": "last30days",
+    "contenuto": [
+      "Cerca cosa dicono le persone di un tema negli ultimi 30 giorni: Reddit, YouTube, Hacker News, web e altri.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/last30days app per imparare a disegnare"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add mvanhorn/last30days-skill"
+      },
+      {
+        "codice": "/plugin install last30days@last30days-skill"
+      },
+      "Buona per spunti e parole vere. Non sostituisce le interviste con gli utenti."
+    ],
+    "link": [
+      {
+        "testo": "last30days su GitHub",
+        "url": "https://github.com/mvanhorn/last30days-skill"
+      }
+    ]
+  },
+  "brainstorming": {
+    "titolo": "brainstorming",
+    "contenuto": [
+      "Prima di costruire, ti fa domande per capire cosa vuoi davvero. Poi propone due o tre strade.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/brainstorming\nVoglio rifare il mio portfolio, ma non so da dove partire."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install superpowers@claude-plugins-official"
+      },
+      "Con una sola installazione hai anche writing-plans, subagent-driven-development e dispatching-parallel-agents."
+    ],
+    "link": [
+      {
+        "testo": "Superpowers su GitHub",
+        "url": "https://github.com/obra/superpowers"
+      }
+    ]
+  },
+  "writing-plans": {
+    "titolo": "writing-plans",
+    "contenuto": [
+      "Trasforma un'idea chiara in un piano a passi piccoli, da approvare prima di partire.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/writing-plans\nIl progetto è in brief.md. Scrivi il piano, non il codice."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install superpowers@claude-plugins-official"
+      },
+      "Per lavori brevi basta `/plan`, già incluso."
+    ],
+    "link": [
+      {
+        "testo": "Superpowers su GitHub",
+        "url": "https://github.com/obra/superpowers"
+      }
+    ]
+  },
+  "subagent-driven-development": {
+    "titolo": "subagent-driven-development",
+    "contenuto": [
+      "Esegue il piano affidando ogni passo a un subagent nuovo, con un controllo dopo ogni passo.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/subagent-driven-development\nEsegui il piano in piano.md."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install superpowers@claude-plugins-official"
+      },
+      "Ogni subagent consuma. Tienila per i lavori grandi."
+    ],
+    "link": [
+      {
+        "testo": "Superpowers su GitHub",
+        "url": "https://github.com/obra/superpowers"
+      }
+    ]
+  },
+  "dispatching-parallel-agents": {
+    "titolo": "dispatching-parallel-agents",
+    "contenuto": [
+      "Fa lavorare più subagent insieme su compiti che non dipendono l'uno dall'altro.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/dispatching-parallel-agents\nAnalizza questi 4 siti concorrenti, uno per agente.\nPer ognuno: navigazione, tono, punto debole."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install superpowers@claude-plugins-official"
+      },
+      "Se un compito ha bisogno del risultato di un altro, falli in fila."
+    ],
+    "link": [
+      {
+        "testo": "Superpowers su GitHub",
+        "url": "https://github.com/obra/superpowers"
+      }
+    ]
+  },
+  "deep-research": {
+    "titolo": "deep-research",
+    "contenuto": [
+      "Lancia molte ricerche insieme, confronta le fonti e ti consegna un rapporto con i link.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/deep-research Come presentano i prezzi le app di lingue\nin Italia, e cosa ne dicono gli utenti?"
+      },
+      "È già inclusa in Claude Code: non devi installare niente.",
+      "Con il piano Pro va attivata: `/config`, riga Dynamic workflows. Consuma parecchio."
+    ],
+    "link": [
+      {
+        "testo": "Workflow e deep-research",
+        "url": "https://code.claude.com/docs/en/workflows"
+      }
+    ]
+  },
+  "loop": {
+    "titolo": "loop",
+    "contenuto": [
+      "Ripete una richiesta a intervalli, finché la sessione resta aperta.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/loop 30m controlla se in feedback/ ci sono file nuovi\ne aggiungi i punti principali a riassunto.md"
+      },
+      "È già inclusa in Claude Code: non devi installare niente.",
+      "Per fermarla, chiedi: «ferma il controllo su feedback/». Con un intervallo fisso, Esc non basta."
+    ],
+    "link": [
+      {
+        "testo": "Attività programmate",
+        "url": "https://code.claude.com/docs/en/scheduled-tasks"
+      }
+    ]
+  },
+  "prima-skill": {
+    "titolo": "La tua prima skill",
+    "contenuto": [
+      "Scegli una cosa che hai già spiegato a Claude almeno tre volte. Falla una volta bene, insieme, poi chiedi:",
+      {
+        "codice": "Trasforma quello che abbiamo appena fatto in una skill\npersonale. Chiamala revisione-ui.\nDeve partire quando chiedo di rivedere una schermata.\nPrima fammi le domande che ti servono."
+      },
+      {
+        "sottotitolo": "Per migliorarla"
+      },
+      {
+        "passi": [
+          "Provala su due o tre casi veri.",
+          "Correggi Claude dove sbaglia.",
+          "Chiedi: «aggiorna la skill con le correzioni di oggi».",
+          "Cambia una cosa alla volta."
+        ]
+      },
+      {
+        "sottotitolo": "Se vuoi una guida"
+      },
+      "C'è `skill-creator`, di Anthropic: ti accompagna e fa le prove.",
+      {
+        "codice": "/plugin install skill-creator@claude-plugins-official"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Creare una skill",
+        "url": "https://code.claude.com/docs/en/skills"
+      },
+      {
+        "testo": "Lezione: la prima skill",
+        "url": "https://academy.claude.com/courses/introduction-to-agent-skills/creating-your-first-skill"
+      }
+    ]
+  },
+  "ruoli": {
+    "titolo": "Che ruolo dai all'AI",
+    "contenuto": [
+      "Il corso per creativi propone di partire da «senza AI» e giustificare ogni uso. Poi scegli un ruolo.",
+      {
+        "sottotitolo": "Non finisce nel lavoro"
+      },
+      {
+        "passi": [
+          "Nessuna AI: è la parte che vuoi fare tu.",
+          "Consulente: dà pareri, fa domande.",
+          "Costruttore di strumenti: ti scrive un plugin o uno script, il disegno è tuo."
+        ]
+      },
+      {
+        "sottotitolo": "Finisce nel lavoro"
+      },
+      {
+        "passi": [
+          "Coautore: una parte del risultato è sua.",
+          "Materia: l'AI è il mezzo stesso dell'opera."
+        ]
+      },
+      {
+        "sottotitolo": "Due rischi"
+      },
+      {
+        "passi": [
+          "Tutto finisce per somigliarsi. Dagli riferimenti tuoi, non «fallo moderno».",
+          "Perdi la mano. Tieni per te qualche pezzo del mestiere."
+        ]
+      },
+      "Decidi prima cosa dirai al cliente, e scrivilo."
+    ],
+    "link": [
+      {
+        "testo": "Corso: AI Fluency for creative work",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work"
+      },
+      {
+        "testo": "Lezione: i ruoli dell'AI",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work/ai-roles-as-delegation-outcomes"
+      }
+    ]
+  },
+  "sicurezza": {
+    "titolo": "Lavorare tranquilli",
+    "contenuto": [
+      {
+        "passi": [
+          "Dagli una cartella dedicata, non tutta la Scrivania.",
+          "Lavora su copie. Gli originali in una cartella a parte.",
+          "Niente password o chiavi nei file e nei prompt.",
+          "Materiale di un cliente: chiedi prima se puoi usarlo con l'AI.",
+          "All'inizio lascia che chieda il permesso. Con Shift + Tab cambi modalità.",
+          "Rileggi prima di inviare, pubblicare o cancellare."
+        ]
+      },
+      "Se sbaglia strada, Esc lo ferma. Due volte Esc, con il campo vuoto, torna a un punto precedente."
+    ],
+    "link": [
+      {
+        "testo": "Modalità di permesso",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      },
+      {
+        "testo": "Come vengono usati i dati",
+        "url": "https://code.claude.com/docs/en/data-usage"
+      },
+      {
+        "testo": "Lezione: lavorare in sicurezza",
+        "url": "https://academy.claude.com/courses/introduction-to-claude-cowork/permissions-usage-choosing-your-model"
+      }
+    ]
+  },
+  "corsi": {
+    "titolo": "I corsi di Claude Academy, in ordine",
+    "contenuto": [
+      "Queste slide partono dagli appunti su questi corsi, riscritti con parole nostre. Le lezioni sono in inglese.",
+      {
+        "passi": [
+          "Claude 101: le basi.",
+          "AI Fluency for creative work: per chi progetta.",
+          "Claude Code 101: il primo progetto.",
+          "Introduction to agent skills: le skill.",
+          "Introduction to subagents: quando il resto ti è comodo."
+        ]
+      }
+    ],
+    "link": [
+      {
+        "testo": "Claude 101",
+        "url": "https://academy.claude.com/courses/claude-101"
+      },
+      {
+        "testo": "AI Fluency for creative work",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work"
+      },
+      {
+        "testo": "Claude Code 101",
+        "url": "https://academy.claude.com/courses/claude-code-101"
+      },
+      {
+        "testo": "Introduction to agent skills",
+        "url": "https://academy.claude.com/courses/introduction-to-agent-skills"
+      },
+      {
+        "testo": "Introduction to subagents",
+        "url": "https://academy.claude.com/courses/introduction-to-subagents"
+      },
+      {
+        "testo": "Tutti i corsi",
+        "url": "https://academy.claude.com/courses"
+      }
+    ]
+  }
+}
