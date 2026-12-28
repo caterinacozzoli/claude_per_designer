@@ -1,6 +1,6 @@
 # Claude per designer
 
-Guida semplice a Claude per chi fa design: dove usarlo, i mattoni (skill, subagent, file), quale modello scegliere, le skill per categoria.
+Guida semplice a Claude per chi fa design: installarlo, i mattoni (skill, subagent, file), quale modello scegliere, le skill per categoria, come farne una tua.
 
 Online: https://caterinacozzoli.github.io/claude_per_designer/
 

@@ -41,26 +41,13 @@
     ]
   },
   "terminale": {
-    "titolo": "Claude Code senza Terminale",
+    "titolo": "Il primo messaggio a Claude Code",
     "contenuto": [
-      "Il Terminale è facoltativo. L'app desktop di Claude ha una scheda Code: stesso motore, con pulsanti e anteprima.",
-      {
-        "sottotitolo": "Per iniziare"
-      },
-      {
-        "passi": [
-          "scarica l'app desktop di Claude e accedi;",
-          "apri la scheda Code;",
-          "scegli una cartella di prova;",
-          "scrivi cosa vuoi, come a un collega."
-        ]
-      },
-      {
-        "sottotitolo": "Il primo messaggio"
-      },
+      "Parti da una cartella di prova con dentro un testo e qualche immagine.",
       {
         "codice": "Voglio una pagina che presenti un mio progetto.\nLe immagini sono in immagini/, il testo in testo.md.\nPrima fammi le domande che ti servono, poi proponi un piano.\nNon scrivere niente finché non ti dico ok."
-      }
+      },
+      "Quando ti chiede un permesso, leggi cosa vuole fare. Se non capisci, chiedi: «spiegamelo semplice»."
     ],
     "link": [
       {
@@ -68,12 +55,8 @@
         "url": "https://code.claude.com/docs/en/desktop-quickstart"
       },
       {
-        "testo": "Dove usare Claude Code",
-        "url": "https://code.claude.com/docs/en/platforms"
-      },
-      {
-        "testo": "Corso: Claude Code 101",
-        "url": "https://academy.claude.com/courses/claude-code-101"
+        "testo": "Lezione: il primo prompt",
+        "url": "https://academy.claude.com/courses/claude-code-101/your-first-prompt"
       }
     ]
   },
@@ -738,12 +721,17 @@
       {
         "codice": "/plugin install design@knowledge-work-plugins"
       },
-      "Trova molti problemi, non tutti. La prova con persone e strumenti veri resta necessaria."
+      "Trova molti problemi, non tutti. La prova con persone e strumenti veri resta necessaria.",
+      "Per un controllo più profondo c'è accessibility-agents: una squadra di subagent, ognuno su un tema. Pesa di più, quindi tienila per i progetti veri."
     ],
     "link": [
       {
         "testo": "Plugin design, di Anthropic",
         "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design"
+      },
+      {
+        "testo": "accessibility-agents su GitHub",
+        "url": "https://github.com/Community-Access/accessibility-agents"
       }
     ]
   },
@@ -1307,6 +1295,639 @@
       {
         "testo": "Tutti i corsi",
         "url": "https://academy.claude.com/courses"
+      }
+    ]
+  },
+  "installare-code": {
+    "titolo": "Installare Claude Code, passo per passo",
+    "contenuto": [
+      "Serve un piano a pagamento, da Pro in su. Ci sono due strade. Ne basta una.",
+      {
+        "sottotitolo": "Strada 1: l'app, senza Terminale"
+      },
+      {
+        "passi": [
+          "scarica l'app di Claude per Mac o Windows e installala;",
+          "aprila e accedi con il tuo account;",
+          "clicca la scheda Code, in alto nella barra laterale;",
+          "scegli la cartella con «Open folder…» e scrivi la prima richiesta."
+        ]
+      },
+      {
+        "sottotitolo": "Strada 2: il Terminale"
+      },
+      "Mac (macOS 13 o successivo): apri l'app Terminale, incolla e premi Invio.",
+      {
+        "codice": "curl -fsSL https://claude.ai/install.sh | bash"
+      },
+      "Windows (10 o successivo): apri PowerShell, incolla e premi Invio.",
+      {
+        "codice": "irm https://claude.ai/install.ps1 | iex"
+      },
+      "Chiudi e riapri la finestra, poi controlla che ci sia:",
+      {
+        "codice": "claude --version"
+      },
+      "Se esce un numero, è installato. Per iniziare entra nella tua cartella (scrivi `cd`, uno spazio, trascina la cartella nella finestra, Invio) e avvialo:",
+      {
+        "codice": "claude"
+      },
+      "La prima volta si apre il browser per l'accesso.",
+      {
+        "sottotitolo": "Se qualcosa non va"
+      },
+      {
+        "codice": "claude doctor"
+      },
+      "Verificato il 28 dicembre 2026."
+    ],
+    "link": [
+      {
+        "testo": "Scaricare l'app e iniziare",
+        "url": "https://code.claude.com/docs/en/desktop-quickstart"
+      },
+      {
+        "testo": "Installazione e requisiti",
+        "url": "https://code.claude.com/docs/en/setup"
+      },
+      {
+        "testo": "Risolvere i problemi",
+        "url": "https://code.claude.com/docs/en/troubleshoot-install"
+      },
+      {
+        "testo": "Lezione: installare Claude Code",
+        "url": "https://academy.claude.com/courses/claude-code-101/installing-claude-code"
+      }
+    ]
+  },
+  "md-pdf": {
+    "titolo": "Da PDF a .md",
+    "contenuto": [
+      "Claude legge bene anche i PDF. Ma ogni pagina viene elaborata anche come immagine, quindi pesa di più. Un .md è già solo testo.",
+      {
+        "sottotitolo": "Se le tue linee guida sono in PDF"
+      },
+      {
+        "codice": "Leggi linee-guida.pdf e scrivi un DESIGN.md con colori, font,\nspazi, componenti e tono. Riporta i valori esatti.\nSegna con «da verificare» quello che nel PDF non è chiaro."
+      },
+      "Lo fai una volta. Poi Claude rilegge il .md, non tutto il PDF. Controlla tu i valori importanti, come i codici colore.",
+      {
+        "sottotitolo": "Perché proprio .md"
+      },
+      {
+        "passi": [
+          "Lo apri e lo correggi con qualsiasi editor.",
+          "Titoli ed elenchi sono chiari anche per Claude.",
+          "Claude può cambiare una riga sola.",
+          "Vedi cosa è cambiato tra una versione e l'altra."
+        ]
+      },
+      {
+        "sottotitolo": "Quando tenere il PDF"
+      },
+      "Quando conta l'aspetto: un'impaginazione da commentare, un documento firmato, una consegna al cliente."
+    ],
+    "link": [
+      {
+        "testo": "Come Claude legge i PDF",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+      },
+      {
+        "testo": "CLAUDE.md e memoria",
+        "url": "https://code.claude.com/docs/en/memory"
+      }
+    ]
+  },
+  "gsap-core": {
+    "titolo": "gsap-core",
+    "contenuto": [
+      "Insegna a Claude a usare bene GSAP, la libreria per animare le pagine web. È fatta da chi fa GSAP.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/gsap-core\nFai entrare le card una dopo l'altra, morbide.\nRispetta chi ha chiesto meno movimento."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add greensock/gsap-skills"
+      },
+      {
+        "codice": "/plugin install gsap-skills@gsap-skills"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Skill ufficiali di GSAP",
+        "url": "https://github.com/greensock/gsap-skills"
+      }
+    ]
+  },
+  "gsap-scrolltrigger": {
+    "titolo": "gsap-scrolltrigger",
+    "contenuto": [
+      "Animazioni legate allo scorrimento: elementi che si fermano, avanzano o cambiano mentre scorri.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/gsap-scrolltrigger\nMentre scorro, il prodotto resta fermo e cambiano i testi."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add greensock/gsap-skills"
+      },
+      {
+        "codice": "/plugin install gsap-skills@gsap-skills"
+      },
+      "Arriva con la stessa installazione di gsap-core."
+    ],
+    "link": [
+      {
+        "testo": "Skill ufficiali di GSAP",
+        "url": "https://github.com/greensock/gsap-skills"
+      }
+    ]
+  },
+  "anatomy": {
+    "titolo": "anatomy",
+    "contenuto": [
+      "Disegna oggetti isometrici in SVG, interattivi, per spiegare un'idea come fosse una macchina vera.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/anatomy\nMostra come funziona un design system: un mobile a cassetti."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "Installa la skill anatomy da https://github.com/wheresryan22/anatomy in ~/.claude/skills/. Prima mostrami cosa contiene."
+      },
+      "Qui l'installazione è una frase da dire a Claude Code: fa lui."
+    ],
+    "link": [
+      {
+        "testo": "Anatomy su GitHub",
+        "url": "https://github.com/wheresryan22/anatomy"
+      }
+    ]
+  },
+  "nothing-design": {
+    "titolo": "nothing-design",
+    "contenuto": [
+      "Interfacce nello stile Nothing: bianco e nero, tipografia, aria industriale. Parte solo se la chiami.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/nothing-design\nUn widget meteo."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "Installa la skill nothing-design da https://github.com/dominikmartn/nothing-design-skill in ~/.claude/skills/. Prima mostrami cosa contiene."
+      },
+      "Aprila anche solo per studiarla: è un buon esempio di stile trasformato in skill. Non è un prodotto ufficiale di Nothing."
+    ],
+    "link": [
+      {
+        "testo": "nothing-design su GitHub",
+        "url": "https://github.com/dominikmartn/nothing-design-skill"
+      }
+    ]
+  },
+  "design-taste-frontend": {
+    "titolo": "design-taste-frontend",
+    "contenuto": [
+      "Per landing e portfolio che non sembrino fatti con lo stampino. Legge il brief e sceglie una direzione.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/design-taste-frontend\nPortfolio per una fotografa di architettura."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add Leonxlnx/taste-skill"
+      },
+      {
+        "codice": "/plugin install taste-skill@taste-skill"
+      },
+      "Fa un lavoro simile a frontend-design: provale tutte e due, poi tieni quella che preferisci."
+    ],
+    "link": [
+      {
+        "testo": "Taste Skill su GitHub",
+        "url": "https://github.com/Leonxlnx/taste-skill"
+      }
+    ]
+  },
+  "blog": {
+    "titolo": "blog",
+    "contenuto": [
+      "Articoli dall'inizio alla fine: ricerca, scaletta, testo, controllo, versione per Google e per le risposte AI.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/blog\nUna scaletta sul mio processo di ricerca utenti."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add AgriciDaniel/claude-blog"
+      },
+      {
+        "codice": "/plugin install claude-blog@agricidaniel-blog"
+      },
+      "Porta con sé molte skill: se non scrivi spesso, tienila spenta."
+    ],
+    "link": [
+      {
+        "testo": "claude-blog su GitHub",
+        "url": "https://github.com/AgriciDaniel/claude-blog"
+      }
+    ]
+  },
+  "teach": {
+    "titolo": "teach",
+    "contenuto": [
+      "Ti insegna un argomento in più sessioni. Ricorda perché vuoi impararlo e cosa sai già.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/teach auto layout in Figma, partendo da zero"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install mattpocock-skills@claude-plugins-official"
+      },
+      "Usala dentro una cartella dedicata: lì salva lezioni e progressi."
+    ],
+    "link": [
+      {
+        "testo": "Le skill di Matt Pocock",
+        "url": "https://github.com/mattpocock/skills"
+      }
+    ]
+  },
+  "grill-me": {
+    "titolo": "grill-me",
+    "contenuto": [
+      "Ti fa domande a raffica su un'idea, finché non è chiara davvero.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/grill-me\nVoglio aprire uno studio che lavora solo con musei."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin install mattpocock-skills@claude-plugins-official"
+      },
+      "Arriva con la stessa installazione di teach."
+    ],
+    "link": [
+      {
+        "testo": "Le skill di Matt Pocock",
+        "url": "https://github.com/mattpocock/skills"
+      }
+    ]
+  },
+  "the-fool": {
+    "titolo": "the-fool",
+    "contenuto": [
+      "Fa l'avvocato del diavolo: cerca i punti deboli di un'idea prima che lo faccia il cliente.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/the-fool\nSto per proporre un menu senza etichette, solo icone."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add Jeffallan/claude-skills"
+      },
+      {
+        "codice": "/plugin install fullstack-dev-skills@fullstack-dev-skills"
+      },
+      "Il plugin contiene decine di skill per sviluppatori. Se ti serve solo questa, chiedi a Claude di copiare quella cartella."
+    ],
+    "link": [
+      {
+        "testo": "the-fool, dentro claude-skills",
+        "url": "https://github.com/Jeffallan/claude-skills"
+      }
+    ]
+  },
+  "pptx": {
+    "titolo": "pptx",
+    "contenuto": [
+      "Crea e modifica vere presentazioni PowerPoint, anche partendo da un tuo modello.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/pptx\nDal caso studio in caso.md, 8 slide con il modello modello.pptx."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/skills"
+      },
+      {
+        "codice": "/plugin install document-skills@anthropic-agent-skills"
+      },
+      "Con la stessa installazione hai anche pdf, docx e xlsx."
+    ],
+    "link": [
+      {
+        "testo": "Skill ufficiali di Anthropic",
+        "url": "https://github.com/anthropics/skills"
+      }
+    ]
+  },
+  "pdf": {
+    "titolo": "pdf",
+    "contenuto": [
+      "Legge, unisce e divide PDF, ed estrae testi e tabelle.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/pdf\nUnisci i PDF in consegna/ e togli le pagine bianche."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add anthropics/skills"
+      },
+      {
+        "codice": "/plugin install document-skills@anthropic-agent-skills"
+      }
+    ],
+    "link": [
+      {
+        "testo": "Skill ufficiali di Anthropic",
+        "url": "https://github.com/anthropics/skills"
+      }
+    ]
+  },
+  "mia-voce": {
+    "titolo": "Una skill con il tuo tono di voce",
+    "contenuto": [
+      {
+        "sottotitolo": "1. Fatti descrivere"
+      },
+      {
+        "codice": "In testi/ ci sono dieci cose scritte da me.\nDescrivi come scrivo: lunghezza delle frasi, parole che uso,\nparole che evito, come inizio, come chiudo.\nPer ogni osservazione cita una mia frase.\nNon farmi complimenti: voglio regole."
+      },
+      {
+        "sottotitolo": "2. Correggi e trasforma"
+      },
+      {
+        "codice": "Ho corretto le regole. Ora crea la skill personale mia-voce.\nMetti le regole in SKILL.md e cinque miei testi in esempi/.\nDeve partire quando chiedo di scrivere a nome mio."
+      },
+      {
+        "sottotitolo": "Il file che ottieni"
+      },
+      {
+        "codice": "---\nname: mia-voce\ndescription: Scrive come me. Usala per post, mail e testi del\n  portfolio, o quando dico «scrivilo come lo direi io».\n---\n\nPrima di scrivere leggi due testi in esempi/.\n\n# Come scrivo\n- Frasi corte. Un'idea per frase.\n- Parto da un fatto, non da una domanda.\n- Do del tu.\n\n# Non scrivo mai\n- «Sono entusiasta di annunciare»\n- Tre aggettivi di fila\n- Emoji a inizio riga\n\n# Fatti\n- Non inventare numeri, clienti o ruoli. Se manca, chiedi."
+      },
+      "La lista «Non scrivo mai» è quella che cambia di più il risultato. Ogni volta che storci il naso, aggiungi una riga."
+    ],
+    "link": [
+      {
+        "testo": "Creare una skill",
+        "url": "https://code.claude.com/docs/en/skills"
+      },
+      {
+        "testo": "Lezione: skill con più file",
+        "url": "https://academy.claude.com/courses/introduction-to-agent-skills/configuration-and-multi-file-skills"
+      }
+    ]
+  },
+  "mio-stile": {
+    "titolo": "Una skill con il tuo stile visivo",
+    "contenuto": [
+      {
+        "sottotitolo": "1. Trova cosa hai in comune con te stesso"
+      },
+      {
+        "codice": "In lavori/ ci sono tre miei progetti, con screenshot.\nCosa ritorna in tutti e tre? Guarda griglia, spazi, colore,\ntipografia, immagini, ritmo.\nSepara quello che vedi da quello che immagini."
+      },
+      {
+        "sottotitolo": "2. Trasforma"
+      },
+      {
+        "codice": "Crea la skill personale mio-stile con queste regole.\nAggiungi una lista di cose da non fare e un controllo finale."
+      },
+      {
+        "sottotitolo": "Il file che ottieni"
+      },
+      {
+        "codice": "---\nname: mio-stile\ndescription: Il mio modo di progettare. Usala quando creo una\n  pagina, una slide o una grafica per i miei progetti.\n  Non usarla per i clienti: loro hanno il loro DESIGN.md.\n---\n\n# Principi\n- Una sola cosa grande per schermata.\n- Il colore indica, non decora.\n\n# Regole\n- Margini larghi, griglia a 12 colonne.\n- Due font al massimo. Un accento.\n\n# Mai\n- Sfumature viola, card dentro card, icone generiche.\n\n# Prima di consegnare\n- Togli un elemento. Funziona ancora? Lascialo fuori."
+      },
+      "Lo stile di un cliente va nel DESIGN.md del suo progetto. Il tuo va in una skill personale, così ti segue ovunque."
+    ],
+    "link": [
+      {
+        "testo": "Creare una skill",
+        "url": "https://code.claude.com/docs/en/skills"
+      },
+      {
+        "testo": "Corso: AI Fluency for creative work",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work"
+      }
+    ]
+  },
+  "inspo": {
+    "titolo": "Una skill che usa la tua cartella di ispirazioni",
+    "contenuto": [
+      {
+        "sottotitolo": "Il file delle note"
+      },
+      {
+        "codice": "# note.md\n\n## poster-bauhaus.jpg\nMi piace: il vuoto a sinistra, il titolo che esce dal bordo.\nNon mi interessa: i colori.\n\n## app-treni.png\nMi piace: l'orario enorme, il resto quasi sparisce."
+      },
+      {
+        "sottotitolo": "La skill"
+      },
+      {
+        "codice": "---\nname: inspo\ndescription: Usa la mia cartella di ispirazioni. Usala quando\n  cerco una direzione visiva o dico «guarda la mia inspo».\n---\n\n1. Leggi ~/inspo/note.md.\n2. Scegli al massimo tre riferimenti adatti e guarda le immagini.\n3. Spiega quale idea prendi da ognuno.\n4. Proponi due direzioni diverse. Non copiare: cambia forma,\n   contenuto e colori.\n5. Se niente è adatto, dillo."
+      },
+      {
+        "sottotitolo": "Per tenerla viva"
+      },
+      {
+        "codice": "Ho aggiunto tre immagini in ~/inspo.\nGuardale, fammi una domanda per ognuna e aggiorna note.md."
+      },
+      "Sono lavori di altre persone: usali per capire un'idea, non per rifarli uguali."
+    ],
+    "link": [
+      {
+        "testo": "Creare una skill",
+        "url": "https://code.claude.com/docs/en/skills"
+      }
+    ]
+  },
+  "sessioni": {
+    "titolo": "Una skill che rende speciale ogni sessione",
+    "contenuto": [
+      "L'esempio vero: un corso personale fatto con una skill, partendo da `teach`. Cambia argomento ma il rito resta: due domande sulla volta prima, una lezione breve, una sfida, i progressi salvati. Ogni corso parla la lingua del suo tema: keyframe per Figma, caselle per gli scacchi, LED per la robotica.",
+      {
+        "sottotitolo": "Una versione piccola, da copiare"
+      },
+      {
+        "codice": "---\nname: studio\ndescription: Apre e chiude le mie sessioni di lavoro.\ndisable-model-invocation: true\n---\n\n# Quando comincio\n1. Leggi diario.md, ultime tre voci.\n2. Dimmi in due righe dove eravamo rimasti.\n3. Fammi una domanda sola: cosa vuoi avere in mano alla fine?\n\n# Mentre lavoriamo\n- Parla come un compagno di banco: diretto, curioso, breve.\n- Quando chiudiamo un pezzo, dillo e fermati un attimo.\n\n# Quando dico «chiudiamo»\n1. Scrivi in diario.md: fatto, deciso, prossimo passo.\n2. Dammi un titolo per la giornata, come un episodio."
+      },
+      "La riga `disable-model-invocation: true` vuol dire che parte solo quando scrivi `/studio`.",
+      {
+        "sottotitolo": "Idee per renderla tua"
+      },
+      {
+        "passi": [
+          "Un personaggio che reagisce: una mascotte disegnata da te.",
+          "Un tema che cambia con il progetto.",
+          "Un oggetto a fine sessione: una card, una pagina di diario, un poster."
+        ]
+      },
+      "Il gioco funziona se serve al lavoro. Se dopo una settimana salti un passaggio, toglilo."
+    ],
+    "link": [
+      {
+        "testo": "La skill di partenza: teach",
+        "url": "https://github.com/mattpocock/skills"
+      },
+      {
+        "testo": "Chi può far partire una skill",
+        "url": "https://code.claude.com/docs/en/skills"
+      }
+    ]
+  },
+  "copy-that-sells": {
+    "titolo": "copy-that-sells",
+    "contenuto": [
+      "Testi che devono convincere: titoli, annunci, landing, manifesti. Prima chiede chi legge e cosa pensa già.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/copy-that-sells\nTre titoli per la home di uno studio di ceramica."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "/plugin marketplace add avectats7/copy-that-sells"
+      },
+      {
+        "codice": "/plugin install copy-that-sells"
+      },
+      "Per bottoni e messaggi di errore usa ux-copy: è un altro mestiere."
+    ],
+    "link": [
+      {
+        "testo": "copy-that-sells su GitHub",
+        "url": "https://github.com/avectats7/copy-that-sells"
+      }
+    ]
+  },
+  "website-cloner": {
+    "titolo": "website-cloner",
+    "contenuto": [
+      "Ricostruisce una pagina web partendo dal link: colori, font, spazi, struttura. Utile per studiare come è fatta.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/website-cloner\nRicostruisci la home del mio vecchio sito: https://esempio.it"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "Installa la skill website-cloner da https://github.com/andreasskyt/claude-website-cloner-skill in ~/.claude/skills/. Prima mostrami cosa contiene e cosa serve installare."
+      },
+      "Usala per i tuoi siti, per studio o per una demo. Non pubblicare la copia del sito di altri: logo, testi e foto restano loro."
+    ],
+    "link": [
+      {
+        "testo": "website-cloner su GitHub",
+        "url": "https://github.com/andreasskyt/claude-website-cloner-skill"
+      }
+    ]
+  },
+  "scroll-stack": {
+    "titolo": "scroll-stack",
+    "contenuto": [
+      "Racconti che avanzano con lo scorrimento: scroll morbido con Lenis, scene animate con GSAP.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/scroll-stack\nUna pagina che racconta il progetto in cinque scene, scorrendo."
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "Leggi la documentazione ufficiale di Lenis e di GSAP ScrollTrigger e crea la skill personale scroll-stack: quando usare uno o l'altro, come collegarli, errori da evitare, rispetto di chi ha chiesto meno movimento."
+      },
+      "Questa non si scarica: è una skill fatta in casa. La riga qui sopra la fa creare a Claude, su misura per te."
+    ],
+    "link": [
+      {
+        "testo": "Lenis su GitHub",
+        "url": "https://github.com/darkroomengineering/lenis"
+      }
+    ]
+  },
+  "reverse-engineer-anything": {
+    "titolo": "reverse-engineer-anything",
+    "contenuto": [
+      "Guarda dentro un'app o un sito e spiega come funziona una parte, con le prove.",
+      {
+        "sottotitolo": "Esempio"
+      },
+      {
+        "codice": "/reverse-engineer-anything\nCome funziona l'animazione di apertura di questo sito? https://esempio.it"
+      },
+      {
+        "sottotitolo": "Installazione"
+      },
+      {
+        "codice": "npx rea-agents setup"
+      },
+      "È la più tecnica della lista: il comando va nel Terminale e serve Node.js. Lasciala per dopo. Usala su cose tue o che hai il permesso di analizzare."
+    ],
+    "link": [
+      {
+        "testo": "REA su GitHub",
+        "url": "https://github.com/morluto/rea"
+      },
+      {
+        "testo": "Guida per iniziare",
+        "url": "https://rea.tools/get-started/"
       }
     ]
   }

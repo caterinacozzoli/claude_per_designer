@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   title: "Claude, per chi fa design",
-  description: "Dove usare Claude, quale modello scegliere, quali skill provare.",
+  description: "Installare Claude Code, scegliere il modello, provare le skill e farne una tua.",
   // Non indicizzata: il link si passa a mano
   robots: { index: false, follow: false },
 };

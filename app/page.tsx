@@ -84,7 +84,7 @@ const SLIDES: Slide[] = [
   {
     titolo: "Claude, per chi fa design",
     fase: "Guida per iniziare",
-    sintesi: "Dove usarlo, quale modello scegliere, quali skill provare.",
+    sintesi: "Installarlo, scegliere il modello, provare le skill e farne una tua.",
     layout: s.copertina,
     corpo: (
       <ul role="list" className={s.istruzioni} aria-label="Come si legge">
@@ -102,7 +102,7 @@ const SLIDES: Slide[] = [
       </ul>
     ),
   },
-  { titolo: "Indice", fase: "Da dove partire", sintesi: "Cinque parti. Ogni titolo porta alla sua slide.", layout: s.indice },
+  { titolo: "Indice", fase: "Da dove partire", sintesi: "Sei parti. Ogni titolo porta alla sua slide.", layout: s.indice },
 
   // ── Parte 1 ──
   {
@@ -149,6 +149,30 @@ const SLIDES: Slide[] = [
     ),
   },
   {
+    titolo: "Installare Claude Code",
+    fase: PARTE(1, "Dove usarlo"),
+    sintesi: "Si può fare senza Terminale. Serve un piano da Pro in su.",
+    layout: s.tre,
+    corpo: (
+      <>
+        <div className={s.colonne}>
+          <Voce etichetta="Passo 1" titolo="Scarica">
+            L&apos;app di Claude per Mac o Windows. Il link è in «Link e comandi», qui sotto. Poi accedi con il tuo account.
+          </Voce>
+          <Voce etichetta="Passo 2" titolo="Apri Code">
+            È una scheda in alto, nella barra laterale. Claude Code è già dentro.
+          </Voce>
+          <Voce etichetta="Passo 3" titolo="Scegli la cartella">
+            Creane una nuova, di prova. Claude lavorerà lì dentro.
+          </Voce>
+        </div>
+        <Riquadro titolo="Link e comandi" piu="installare-code">
+          Preferisci il Terminale? Trovi le righe da copiare, per Mac e per Windows, e cosa fare se qualcosa non va.
+        </Riquadro>
+      </>
+    ),
+  },
+  {
     titolo: "Dall'idea al sito",
     fase: PARTE(1, "Dove usarlo"),
     sintesi: "Un percorso semplice: ogni posto fa il suo pezzo.",
@@ -166,8 +190,8 @@ const SLIDES: Slide[] = [
             «Trasforma questo design in un sito.» Lavora nella tua cartella, con file veri.
           </Voce>
         </div>
-        <Riquadro titolo="Il Terminale non ti piace?" piu="terminale">
-          Claude Code ha anche una scheda nell&apos;app desktop, con pulsanti e anteprima.
+        <Riquadro titolo="Cosa gli scrivo la prima volta?" piu="terminale">
+          Parti da una cartella di prova e chiedigli un piano, prima del risultato.
         </Riquadro>
       </>
     ),
@@ -259,6 +283,49 @@ const SLIDES: Slide[] = [
           </tbody>
         </table>
         <Altro id="cartella" />
+      </>
+    ),
+  },
+  {
+    titolo: "Perché .md e non PDF",
+    fase: PARTE(2, "I mattoni"),
+    sintesi: "Il .md è per lavorare con Claude. Il PDF è per consegnare.",
+    layout: s.piena,
+    corpo: (
+      <>
+        <table className={`${s.tabella} ${s.catalogo}`}>
+          <caption className="sr-only">File .md e PDF a confronto</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cosa cambia</th>
+              <th scope="col">.md</th>
+              <th scope="col">PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cosa vede Claude</th>
+              <td>Solo testo, già ordinato</td>
+              <td>Testo e immagine di ogni pagina</td>
+            </tr>
+            <tr>
+              <th scope="row">Quanto pesa</th>
+              <td>Poco</td>
+              <td>Di più, a ogni lettura</td>
+            </tr>
+            <tr>
+              <th scope="row">Se cambi idea</th>
+              <td>Correggi una riga</td>
+              <td>Lo esporti di nuovo</td>
+            </tr>
+            <tr>
+              <th scope="row">Usalo per</th>
+              <td>Regole, brief, note, skill</td>
+              <td>Consegne, stampa, impaginati</td>
+            </tr>
+          </tbody>
+        </table>
+        <Altro id="md-pdf" />
       </>
     ),
   },
@@ -371,6 +438,26 @@ const SLIDES: Slide[] = [
           ["impeccable", "Rifinire: font, spazi, colore, dettagli"],
           ["ui-ux-pro-max", "Esplorare stili, palette e coppie di font"],
           ["playground", "Provare valori con cursori e anteprima"],
+          ["website-cloner", "Ricostruire una pagina per studiarla"],
+        ]}
+      />
+    ),
+  },
+  {
+    titolo: "Design: animare e illustrare",
+    fase: PARTE(4, "Le skill"),
+    sintesi: "Per dare movimento e carattere a una pagina.",
+    layout: s.piena,
+    corpo: (
+      <Catalogo
+        categoria="animare e illustrare"
+        voci={[
+          ["gsap-core", "Animazioni fatte bene, con GSAP"],
+          ["gsap-scrolltrigger", "Animazioni legate allo scorrimento"],
+          ["scroll-stack", "Racconti che avanzano scorrendo"],
+          ["anatomy", "Illustrazioni isometriche interattive"],
+          ["nothing-design", "Lo stile Nothing: nero, bianco, tipografia"],
+          ["design-taste-frontend", "Landing e portfolio meno prevedibili"],
         ]}
       />
     ),
@@ -395,20 +482,35 @@ const SLIDES: Slide[] = [
     ),
   },
   {
-    titolo: "Marketing",
+    titolo: "Marketing: pianificare",
+    fase: PARTE(4, "Le skill"),
+    sintesi: "Per capire a chi parli, prima di scrivere.",
+    layout: s.piena,
+    corpo: (
+      <Catalogo
+        categoria="pianificare il marketing"
+        voci={[
+          ["campaign-plan", "Un piano con canali e calendario"],
+          ["brand-review", "Controllare il tono di voce"],
+          ["marketing-psychology", "Capire perché le persone scelgono"],
+          ["last30days", "Cosa si dice di un tema, adesso"],
+        ]}
+      />
+    ),
+  },
+  {
+    titolo: "Marketing: scrivere",
     fase: PARTE(4, "Le skill"),
     sintesi: "Per raccontare il lavoro, tuo o di un cliente.",
     layout: s.piena,
     corpo: (
       <Catalogo
-        categoria="il marketing"
+        categoria="scrivere per il marketing"
         voci={[
-          ["campaign-plan", "Un piano con canali e calendario"],
-          ["brand-review", "Controllare il tono di voce"],
           ["copywriting", "I testi di una pagina"],
+          ["copy-that-sells", "Titoli, annunci, testi che convincono"],
           ["social", "Post, caroselli e calendari"],
-          ["marketing-psychology", "Capire perché le persone scelgono"],
-          ["last30days", "Cosa si dice di un tema, adesso"],
+          ["blog", "Articoli, dalla ricerca al testo"],
         ]}
       />
     ),
@@ -433,8 +535,29 @@ const SLIDES: Slide[] = [
     ),
   },
   {
-    titolo: "La tua prima skill",
+    titolo: "Imparare, pensare, presentare",
     fase: PARTE(4, "Le skill"),
+    sintesi: "Non solo design: skill per tutto il resto.",
+    layout: s.piena,
+    corpo: (
+      <Catalogo
+        categoria="imparare, pensare e presentare"
+        voci={[
+          ["teach", "Imparare un argomento, a sessioni"],
+          ["grill-me", "Domande a raffica per chiarire un'idea"],
+          ["the-fool", "Trovare i punti deboli prima degli altri"],
+          ["reverse-engineer-anything", "Capire come funziona un'app"],
+          ["pptx", "Presentazioni PowerPoint vere"],
+          ["pdf", "Unire, dividere e leggere PDF"],
+        ]}
+      />
+    ),
+  },
+
+  // ── Parte 5 ──
+  {
+    titolo: "La tua prima skill",
+    fase: PARTE(5, "La tua skill"),
     sintesi: "Non la scrivi: la fai scrivere a Claude.",
     layout: s.duo,
     corpo: (
@@ -456,11 +579,118 @@ const SLIDES: Slide[] = [
       </>
     ),
   },
+  {
+    titolo: "Il tuo tono di voce",
+    fase: PARTE(5, "La tua skill"),
+    sintesi: "Così i testi sembrano scritti da te.",
+    layout: s.duo,
+    corpo: (
+      <>
+        <ol className={s.passi}>
+          <li className={s.descrizione}>Metti in una cartella dieci testi tuoi che ti piacciono</li>
+          <li className={s.descrizione}>Chiedi: «Descrivi come scrivo, con una mia frase per ogni regola»</li>
+          <li className={s.descrizione}>Togli quello che non ti somiglia</li>
+          <li className={s.descrizione}>Chiedi: «Fanne una skill, chiamala mia-voce»</li>
+        </ol>
+        <div className={s.pila}>
+          <Riquadro titolo="La skill da copiare" piu="mia-voce">
+            Prompt pronti e un esempio completo di <code>/mia-voce</code>.
+          </Riquadro>
+          <Riquadro titolo="Il trucco">
+            Scrivi anche cosa non diresti mai. È la parte che fa la differenza.
+          </Riquadro>
+        </div>
+      </>
+    ),
+  },
+  {
+    titolo: "Il tuo stile",
+    fase: PARTE(5, "La tua skill"),
+    sintesi: "Le scelte che fai sempre, messe per iscritto.",
+    layout: s.duo,
+    corpo: (
+      <>
+        <ol className={s.passi}>
+          <li className={s.descrizione}>Scegli tre lavori tuoi, diversi tra loro</li>
+          <li className={s.descrizione}>Chiedi: «Cosa ritorna in tutti e tre?»</li>
+          <li className={s.descrizione}>Trasforma le risposte in regole che si possono controllare</li>
+          <li className={s.descrizione}>Aggiungi una lista di cose da non fare mai</li>
+        </ol>
+        <div className={s.pila}>
+          <Riquadro titolo="La skill da copiare" piu="mio-stile">
+            Prompt pronti e un esempio completo di <code>/mio-stile</code>.
+          </Riquadro>
+          <Riquadro titolo="Tuo o del cliente?">
+            Il tuo stile va in una skill. Quello del cliente va nel DESIGN.md del suo progetto.
+          </Riquadro>
+        </div>
+      </>
+    ),
+  },
+  {
+    titolo: "La cartella di ispirazioni",
+    fase: PARTE(5, "La tua skill"),
+    sintesi: "Un'immagine da sola dice poco. Scrivi perché ti piace.",
+    layout: s.cartella,
+    corpo: (
+      <>
+        <figure className={s.foto}>
+          <pre className={s.albero} data-scorre="">
+            {[
+              ["inspo/", ""],
+              ["├── note.md", "perché ti piace ognuna"],
+              ["├── poster-bauhaus.jpg", ""],
+              ["├── app-treni.png", ""],
+              ["└── insegna-bar.jpg", ""],
+            ].map(([nome, nota]) => (
+              <span key={nome}>
+                {nome.padEnd(26)}
+                <span className={s.nota}>{nota}</span>
+              </span>
+            ))}
+          </pre>
+          <figcaption className={s.etichetta}>Una cartella con le immagini e un file di note</figcaption>
+        </figure>
+        <div className={s.pila}>
+          <Riquadro titolo="La skill da copiare" piu="inspo">
+            <code>/inspo</code> legge le note, sceglie tre riferimenti e ti spiega cosa prende da ognuno.
+          </Riquadro>
+          <Riquadro titolo="Una nota utile">
+            «Mi piace il vuoto a sinistra. Non mi interessano i colori.» Bastano due righe.
+          </Riquadro>
+        </div>
+      </>
+    ),
+  },
+  {
+    titolo: "Sessioni speciali",
+    fase: PARTE(5, "La tua skill"),
+    sintesi: "Una skill può anche dare un rito e un carattere al lavoro.",
+    layout: s.duo,
+    corpo: (
+      <>
+        <div className={s.righe}>
+          <Voce titolo="Un inizio">Ti ricorda dove eri rimasto e ti fa una domanda</Voce>
+          <Voce titolo="Un carattere">Una voce, una mascotte, un tema che cambia</Voce>
+          <Voce titolo="Una memoria">Un file dove salva progressi e decisioni</Voce>
+          <Voce titolo="Una fine">Cosa hai fatto, cosa viene dopo, un piccolo premio</Voce>
+        </div>
+        <div className={s.pila}>
+          <Riquadro titolo="Un esempio vero" piu="sessioni">
+            Un corso personale fatto con una skill: apre con due domande sulla volta prima, e una mascotte di carta reagisce alle risposte.
+          </Riquadro>
+          <Riquadro titolo="Da dove partire">
+            Copia una skill che ti piace e cambiala. Quel corso è nato così, da <code>/teach</code>.
+          </Riquadro>
+        </div>
+      </>
+    ),
+  },
 
-  // ── Parte 5 ──
+  // ── Parte 6 ──
   {
     titolo: "Quattro abitudini",
-    fase: PARTE(5, "Usarlo bene"),
+    fase: PARTE(6, "Usarlo bene"),
     sintesi: "Valgono più di qualsiasi skill.",
     layout: s.duo,
     corpo: (
@@ -478,26 +708,8 @@ const SLIDES: Slide[] = [
           <Riquadro titolo="Lavorare tranquilli" piu="sicurezza">
             Una cartella dedicata, copie dei file, niente dati dei clienti senza permesso.
           </Riquadro>
+          <Altro id="corsi" />
         </div>
-      </>
-    ),
-  },
-  {
-    titolo: "La tua prima settimana",
-    fase: "Per partire",
-    sintesi: "Mezz'ora al giorno, cinque giorni.",
-    layout: s.chiusura,
-    corpo: (
-      <>
-        <ol className={s.passi}>
-          <li className={s.descrizione}><strong>Lunedì</strong> · in chat, fatti intervistare e scrivi il brief di un progetto</li>
-          <li className={s.descrizione}><strong>Martedì</strong> · in Claude Design, tre direzioni per una schermata</li>
-          <li className={s.descrizione}><strong>Mercoledì</strong> · apri Claude Code su una cartella di prova</li>
-          <li className={s.descrizione}><strong>Giovedì</strong> · installa due skill: frontend-design e design-critique</li>
-          <li className={s.descrizione}><strong>Venerdì</strong> · crea la tua prima skill</li>
-          <li className={s.descrizione}><strong>Poi</strong> · <Piu id="corsi">i corsi di Claude Academy</Piu></li>
-        </ol>
-        <p className={s.messaggio}>Parti piccolo. Aggiungi solo quello che ti serve.</p>
       </>
     ),
   },
